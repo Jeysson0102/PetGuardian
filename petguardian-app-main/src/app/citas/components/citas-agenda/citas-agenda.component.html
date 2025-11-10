@@ -1,0 +1,29 @@
+<div class="agenda-container">
+  <div class="form-panel">
+    <app-cita-form
+      [citaEditar]="citaSeleccionada"
+      (citaGuardada)="onCitaGuardada()">
+    </app-cita-form>
+  </div>
+
+  <div class="lista-panel">
+    <h2>📅 Citas Programadas</h2>
+
+    <div *ngIf="citas.length === 0" class="sin-citas">
+      <p>No hay citas registradas aún.</p>
+    </div>
+
+    <div *ngFor="let c of citas" class="card-cita">
+      <div class="info">
+        <h3>{{ c.nombreMascota }} <span>🐾</span></h3>
+        <p><strong>Dueño:</strong> {{ c.dueno }}</p>
+        <p><strong>Fecha:</strong> {{ c.fecha }} — <strong>Hora:</strong> {{ c.hora }}</p>
+      </div>
+
+      <div class="acciones">
+        <button class="btn editar" (click)="editarCita(c)">✏️</button>
+        <button class="btn eliminar" (click)="eliminarCita(c.id!)">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>

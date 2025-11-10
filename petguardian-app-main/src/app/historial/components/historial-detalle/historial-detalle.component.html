@@ -1,0 +1,71 @@
+<div class="contenedor-historial">
+  <h2>🩺 Historial Médico de Mascotas</h2>
+
+  <div class="barra-superior">
+    <input
+      type="text"
+      [(ngModel)]="filtro"
+      (input)="filtrar()"
+      placeholder="🔍 Buscar historial..."
+      class="input-busqueda"
+    />
+    <button class="btn-agregar" (click)="abrirFormulario()">➕ Registrar Historial</button>
+  </div>
+
+  <div *ngIf="historialesFiltrados.length === 0" class="alerta-vacia">
+    ⚠️ No hay historiales registrados aún.
+  </div>
+
+  <table *ngIf="historialesFiltrados.length > 0" class="tabla-futurista">
+    <thead>
+      <tr>
+        <th>Mascota</th>
+        <th>Especie</th>
+        <th>Dueño</th>
+        <th>Fecha</th>
+        <th>Diagnóstico</th>
+        <th>Tratamiento</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let h of historialesFiltrados">
+        <td>{{ h.mascota }}</td>
+        <td>{{ h.especie }}</td>
+        <td>{{ h.dueno }}</td>
+        <td>{{ h.fecha }}</td>
+        <td>{{ h.diagnostico }}</td>
+        <td>{{ h.tratamiento }}</td>
+        <td>
+          <button class="btn-editar" (click)="abrirFormulario(h)">✏️</button>
+          <button class="btn-eliminar" (click)="eliminar(h.id)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- MODAL -->
+  <div class="modal" *ngIf="mostrandoFormulario">
+    <div class="modal-contenido">
+      <h3>{{ editando ? '✏️ Editar Historial' : '🩺 Nuevo Historial' }}</h3>
+
+      <form (ngSubmit)="guardar()">
+        <select [(ngModel)]="nuevoHistorial.idMascota" name="idMascota" required>
+          <option value="" disabled selected>Selecciona mascota registrada...</option>
+          <option *ngFor="let m of mascotas" [value]="m.id">
+            {{ m.nombre }} 🐾 ({{ m.especie }} - {{ m.dueno }})
+          </option>
+        </select>
+
+        <input type="date" [(ngModel)]="nuevoHistorial.fecha" name="fecha" required />
+        <input type="text" [(ngModel)]="nuevoHistorial.diagnostico" name="diagnostico" placeholder="Diagnóstico" required />
+        <input type="text" [(ngModel)]="nuevoHistorial.tratamiento" name="tratamiento" placeholder="Tratamiento" required />
+
+        <div class="acciones-formulario">
+          <button type="submit" class="btn-guardar">💾 Guardar</button>
+          <button type="button" class="btn-cancelar" (click)="cerrarFormulario()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

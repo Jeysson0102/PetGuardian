@@ -1,0 +1,21 @@
+<div class="lista-container">
+  <h3 class="titulo-lista">Lista de Mascotas</h3>
+
+  <div *ngIf="mascotas.length === 0" class="vacio">
+    🐾 No hay mascotas registradas aún.
+  </div>
+
+  <div class="lista">
+    <div *ngFor="let m of mascotas" class="tarjeta animate-fade">
+      <div class="info">
+        <h4>{{ m.nombre }}</h4>
+        <p>{{ m.especie }} — {{ m.edad }} años</p>
+        <small>👤 Dueño: {{ m.dueno }}</small>
+      </div>
+      <div class="acciones">
+        <button class="btn-editar" (click)="editarMascota(m)">✏️ Editar</button>
+        <button class="btn-eliminar" (click)="eliminarMascota(m.id!)">🗑 Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

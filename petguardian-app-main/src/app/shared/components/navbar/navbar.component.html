@@ -1,0 +1,23 @@
+<nav class="navbar" role="navigation">
+  <div class="navbar-container">
+    <a routerLink="/" class="brand" aria-label="Inicio">
+      <span class="brand-icon">🐾</span>
+      <span class="brand-text">PetGuardian</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a routerLink="/mascotas" routerLinkActive="active">🐶 Mascotas</a></li>
+      <li><a routerLink="/citas/agenda" routerLinkActive="active">📅 Citas</a></li>
+      <li><a routerLink="/historial" routerLinkActive="active">📘 Historial</a></li>
+    </ul>
+  </div>
+
+  <!-- BOTÓN DE MODO OSCURO FIJO EN LA ESQUINA -->
+  <button 
+    class="theme-toggle floating-toggle" 
+    (click)="toggleDarkMode()" 
+    [attr.aria-label]="isDarkMode ? 'Modo claro' : 'Modo oscuro'">
+    <span class="icon-sun" [class.hidden]="isDarkMode">☀️</span>
+    <span class="icon-moon" [class.hidden]="!isDarkMode">🌙</span>
+  </button>
+</nav>

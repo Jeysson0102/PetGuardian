@@ -1,0 +1,86 @@
+<div class="form-futurista">
+  <h3 class="titulo-form">
+    <span class="icono">🐾</span>
+    {{ modoEdicion ? 'Editar Mascota' : 'Registrar Mascota' }}
+  </h3>
+
+  <form (ngSubmit)="guardar(formMascota)" #formMascota="ngForm" novalidate>
+    <div class="grupo">
+      <label>Nombre</label>
+      <input
+        type="text"
+        [(ngModel)]="mascota.nombre"
+        name="nombre"
+        placeholder="Ej: Rocky"
+        required
+        minlength="2"
+        #nombre="ngModel"
+      />
+      <small *ngIf="formMascota.submitted && nombre.invalid">
+        ⚠️ El nombre es obligatorio y debe tener al menos 2 caracteres.
+      </small>
+    </div>
+
+    <div class="grupo">
+      <label>Especie</label>
+      <input
+        type="text"
+        [(ngModel)]="mascota.especie"
+        name="especie"
+        placeholder="Ej: Perro, Gato..."
+        required
+        minlength="3"
+        #especie="ngModel"
+      />
+      <small *ngIf="formMascota.submitted && especie.invalid">
+        ⚠️ La especie es obligatoria y debe tener al menos 3 caracteres.
+      </small>
+    </div>
+
+    <div class="grupo">
+      <label>Edad</label>
+      <input
+        type="number"
+        [(ngModel)]="mascota.edad"
+        name="edad"
+        min="0"
+        max="30"
+        required
+        #edad="ngModel"
+      />
+      <small *ngIf="formMascota.submitted && (edad.invalid || mascota.edad < 0 || mascota.edad > 30)">
+        ⚠️ Ingresa una edad válida entre 0 y 30 años.
+      </small>
+    </div>
+
+    <div class="grupo">
+      <label>Dueño</label>
+      <input
+        type="text"
+        [(ngModel)]="mascota.dueno"
+        name="dueno"
+        placeholder="Ej: Carlos Ramírez"
+        required
+        minlength="3"
+        #dueno="ngModel"
+      />
+      <small *ngIf="formMascota.submitted && dueno.invalid">
+        ⚠️ El nombre del dueño es obligatorio y debe tener al menos 3 caracteres.
+      </small>
+    </div>
+
+    <div class="botones">
+      <button type="submit" class="btn-guardar" [disabled]="formMascota.invalid">
+        {{ modoEdicion ? '💾 Actualizar' : '🟢 Guardar' }}
+      </button>
+      <button type="button" (click)="limpiar()" class="btn-cancelar">
+        ✖ Cancelar
+      </button>
+    </div>
+  </form>
+
+  <!-- 🟢 Mensaje de confirmación -->
+  <div *ngIf="mensaje" class="toast" [ngClass]="{ exito: esExito, error: !esExito }">
+    {{ mensaje }}
+  </div>
+</div>

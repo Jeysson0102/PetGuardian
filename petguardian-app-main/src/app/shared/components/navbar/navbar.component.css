@@ -1,0 +1,139 @@
+/* --- NAVBAR --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+}
+
+/* --- LOGO --- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.brand-icon {
+  font-size: 1.6rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.brand-text {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--color-text);
+  letter-spacing: 1px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* --- LINKS --- */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.nav-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* --- BOTÓN DE MODO OSCURO --- */
+.theme-toggle {
+  background: linear-gradient(45deg, var(--color-accent), var(--color-primary));
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--color-accent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 0 15px var(--color-accent);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  font-size: 1.4rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle .hidden {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+/* --- POSICIÓN FIJA EN LA ESQUINA DERECHA --- */
+.floating-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 120;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- VARIABLES GLOBALES --- */
+:root {
+  --color-bg: #f5f6fa;
+  --color-surface: rgba(255,255,255,0.85);
+  --color-text: #1a1a1a;
+  --color-primary: #4a90e2;
+  --color-accent: #00e5ff;
+  --color-border: rgba(0,0,0,0.1);
+}
+
+body.dark-mode {
+  --color-bg: #0b0c10;
+  --color-surface: rgba(28,28,40,0.85);
+  --color-text: #e8e8e8;
+  --color-primary: #4a90e2;
+  --color-accent: #00ffff;
+  --color-border: rgba(255,255,255,0.15);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s, color 0.3s;
+}

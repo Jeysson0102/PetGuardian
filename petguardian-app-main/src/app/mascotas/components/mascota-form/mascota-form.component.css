@@ -1,0 +1,140 @@
+.form-futurista {
+  background: var(--color-fondo, #ffffff);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .form-futurista {
+  --color-fondo: #121212;
+  color: #eaeaea;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+.titulo-form {
+  text-align: center;
+  color: #00aaff;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.icono {
+  font-size: 1.3em;
+}
+
+.grupo {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+input {
+  border: 2px solid rgba(0, 200, 255, 0.3);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.95em;
+  transition: 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #00aaff;
+  background: rgba(0, 200, 255, 0.05);
+}
+
+small {
+  color: #ff4d4d;
+  font-size: 0.8em;
+  margin-top: 4px;
+}
+
+.botones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px 16px;
+  font-weight: bold;
+  transition: all 0.25s;
+}
+
+.btn-guardar {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  box-shadow: 0 0 10px rgba(0, 114, 255, 0.4);
+}
+
+.btn-guardar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.6);
+}
+
+.btn-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-cancelar {
+  background: linear-gradient(135deg, #ff3b3b, #ff6a00);
+  color: white;
+}
+
+.btn-cancelar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 85, 0, 0.5);
+}
+
+/* 🟢 TOAST DE CONFIRMACIÓN */
+.toast {
+  margin-top: 15px;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  animation: aparecer 0.4s ease;
+  font-weight: 600;
+}
+
+.toast.exito {
+  background: #d4fbe5;
+  color: #008a45;
+  border-left: 6px solid #00c06d;
+}
+
+.toast.error {
+  background: #ffe8e8;
+  color: #a10000;
+  border-left: 6px solid #ff4444;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌙 Modo oscuro */
+body.dark-mode .toast.exito {
+  background: rgba(0, 255, 150, 0.1);
+  color: #00ffb2;
+}
+
+body.dark-mode .toast.error {
+  background: rgba(255, 50, 50, 0.1);
+  color: #ff6666;
+}

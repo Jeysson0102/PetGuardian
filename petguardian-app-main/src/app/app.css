@@ -1,0 +1,95 @@
+/* 🌌 PetGuardian Global Styles */
+
+:root {
+  --pg-bg: radial-gradient(circle at 20% 20%, #0d1b2a, #000);
+  --pg-accent: #00ffff;
+  --pg-accent2: #00b3ff;
+  --pg-text: #e0f7fa;
+  --pg-card-bg: rgba(255, 255, 255, 0.05);
+  --pg-shadow: 0 0 12px rgba(0, 255, 255, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  scroll-behavior: smooth;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Layout general */
+.pg-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 60px);
+  padding: 2rem;
+  backdrop-filter: blur(6px);
+}
+
+.pg-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  animation: fadeIn 1s ease forwards;
+}
+
+.pg-footer {
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ======== 🌞 Modo Claro ======== */
+body.light-mode {
+  --pg-bg: radial-gradient(circle at 20% 20%, #e9f4ff, #ffffff);
+  --pg-accent: #0078d7;
+  --pg-accent2: #00b3ff;
+  --pg-text: #111;
+  --pg-card-bg: rgba(255, 255, 255, 0.9);
+  --pg-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+body.light-mode .pg-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+/* 🌠 Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== Botón Tema Futurista ======== */
+.btn-tema {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--pg-accent2);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--pg-shadow);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  z-index: 20;
+}
+
+.btn-tema:hover {
+  transform: rotate(20deg) scale(1.1);
+  box-shadow: 0 0 20px var(--pg-accent2);
+}
